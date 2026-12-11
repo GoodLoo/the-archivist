@@ -1,0 +1,23 @@
+{
+  "name": "The Archivist — Premium Figurine Collection",
+  "short_name": "The Archivist",
+  "description": "Premium, officially licensed collectible figurines and limited-edition statues — Marvel, DC, Star Wars, Anime, Gaming and more.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "444x442",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "444x442",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { BlogPost } from "@/types";
 import Link from "next/link";
 import SeoHead from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/site";
 
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -61,7 +62,7 @@ export default function BlogPostPage() {
       <SeoHead
         title={postTitle}
         description={post.excerpt || `Read about ${post.title} on the Archivist blog`}
-        canonical={`https://thearchivist.com/blog/${slug}`}
+        canonical={`${SITE_URL}/blog/${slug}`}
         jsonLd={{
           "@type": "BlogPosting",
           headline: post.title,
@@ -70,7 +71,7 @@ export default function BlogPostPage() {
           author: { "@type": "Person", name: post.author },
           datePublished: post.date,
           publisher: { "@type": "Organization", name: "The Archivist" },
-          mainEntityOfPage: { "@type": "WebPage", "@id": `https://thearchivist.com/blog/${slug}` },
+          mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog/${slug}` },
         }}
       />
       <nav aria-label="Breadcrumb" className="mb-6">

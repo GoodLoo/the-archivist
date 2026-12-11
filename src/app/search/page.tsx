@@ -9,6 +9,7 @@ import ProductGrid from "@/components/ProductGrid";
 import SortBar from "@/components/SortBar";
 import Link from "next/link";
 import SeoHead from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/site";
 import Pagination from "@/components/Pagination";
 
 const PAGE_SIZE = 8;
@@ -137,7 +138,7 @@ function SearchResults() {
       <SeoHead
         title={q ? `Search results for "${q}" | The Archivist` : "Search | The Archivist"}
         description={q ? `Find premium figurines matching "${q}" — Marvel, DC, Star Wars, Anime and more.` : "Search our vault of premium figurines and collectibles."}
-        canonical={q ? `https://thearchivist.com/search?q=${encodeURIComponent(q)}` : "https://thearchivist.com/search"}
+        canonical={q ? `${SITE_URL}/search?q=${encodeURIComponent(q)}` : `${SITE_URL}/search`}
       />
       <Link
         href="/"

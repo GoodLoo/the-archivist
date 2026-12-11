@@ -6,6 +6,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import type { Category } from "@/types";
 import SeoHead from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/site";
 
 function stripId(id: string) {
   return id.replace(/[-_]\d+$/, "").replace(/[-_]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -42,7 +43,7 @@ export default function AllCategoriesPage() {
       <SeoHead
         title="All Collections | The Archivist"
         description="Browse our complete collection of premium figurines — Marvel, DC, Star Wars, Anime, Gaming, and more. Official licensed collectibles."
-        canonical="https://thearchivist.com/categories"
+        canonical={`${SITE_URL}/categories`}
       />
       <div className="mb-8">
         <h1 className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">

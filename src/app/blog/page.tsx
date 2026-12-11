@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 import { BlogPost } from "@/types";
 import BlogCard from "@/components/BlogCard";
 import SeoHead from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/site";
 
 export default function BlogPage() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
@@ -44,12 +45,12 @@ export default function BlogPage() {
       <SeoHead
         title={blogTitle}
         description="News, guides, and stories from the world of premium collectibles. Discover articles about Marvel, DC, Star Wars, Anime, and Gaming figurines."
-        canonical="https://thearchivist.com/blog"
+        canonical={`${SITE_URL}/blog`}
         jsonLd={{
           "@type": "Blog",
           name: "The Archivist Blog",
           description: "News, guides, and stories from the world of premium collectibles.",
-          url: "https://thearchivist.com/blog",
+          url: `${SITE_URL}/blog`,
         }}
       />
       <div className="mb-8">

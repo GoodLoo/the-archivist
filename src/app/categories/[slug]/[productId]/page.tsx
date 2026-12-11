@@ -11,6 +11,7 @@ import { useWishlist } from "@/context/WishlistContext";
 import type { Product } from "@/types";
 import SeoHead from "@/components/SeoHead";
 import ContactModal from "@/components/ContactModal";
+import { SITE_URL } from "@/lib/site";
 import { shuffle } from "@/lib/shuffle";
 
 export default function ProductDetailPage() {
@@ -157,30 +158,7 @@ export default function ProductDetailPage() {
       <SeoHead
         title={productTitle}
         description={product.description?.slice(0, 160) || `${product.name} — ${categoryName} premium figurine.`}
-        canonical={`https://thearchivist.com/categories/${slug}/${productId}`}
-        jsonLd={{
-          "@type": "Product",
-          name: product.name,
-          description: product.description,
-          image: displayImage,
-          sku: productId,
-          brand: { "@type": "Brand", name: categoryName },
-          offers: {
-            "@type": "Offer",
-            price: product.price,
-            priceCurrency: "USD",
-            availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-            url: `https://thearchivist.com/categories/${slug}/${productId}`,
-          },
-          breadcrumb: {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://thearchivist.com" },
-              { "@type": "ListItem", position: 2, name: categoryName, item: `https://thearchivist.com/categories/${slug}` },
-              { "@type": "ListItem", position: 3, name: product.name },
-            ],
-          },
-        }}
+        canonical={`${SITE_URL}/categories/${slug}/${productId}`}
       />
       <nav aria-label="Breadcrumb" className="mb-6">
         <Link

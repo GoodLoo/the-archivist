@@ -10,6 +10,7 @@ import Link from "next/link";
 import type { Product, Category } from "@/types";
 import Pagination from "@/components/Pagination";
 import SeoHead from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/site";
 import { shuffle } from "@/lib/shuffle";
 
 const PAGE_SIZE = 8;
@@ -162,22 +163,7 @@ export default function CategoryPage() {
       <SeoHead
         title={categoryTitle}
         description={categoryDesc}
-        canonical={`https://thearchivist.com/categories/${slug}`}
-        jsonLd={{
-          "@type": "CollectionPage",
-          name: category.name,
-          description: categoryDesc,
-          url: `https://thearchivist.com/categories/${slug}`,
-          numberOfItems: rawProducts.length,
-          breadcrumb: {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://thearchivist.com" },
-              { "@type": "ListItem", position: 2, name: "Collections", item: "https://thearchivist.com/categories" },
-              { "@type": "ListItem", position: 3, name: category.name },
-            ],
-          },
-        }}
+        canonical={`${SITE_URL}/categories/${slug}`}
       />
 
       <section className="relative -mx-5 lg:-mx-16 overflow-hidden" style={{ minHeight: "40vh" }}>

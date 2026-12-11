@@ -1,12 +1,26 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/admin/", "/api/", "/account/", "/checkout/", "/order-confirmation/"],
-    },
-    sitemap: "https://thearchivist.com/sitemap.xml",
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: [
+          "/admin/",
+          "/api/",
+          "/account/",
+          "/checkout/",
+          "/order-confirmation/",
+          "/cart/",
+          "/wishlist/",
+          "/search/",
+          "/track-order/",
+        ],
+      },
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

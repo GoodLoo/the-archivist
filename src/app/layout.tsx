@@ -8,6 +8,7 @@ import SiteLayout from "@/components/SiteLayout";
 import JsonLd from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_KEYWORDS } from "@/lib/site";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -22,33 +23,33 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = "https://thearchivist.com";
-const siteName = "The Archivist";
+const siteUrl = SITE_URL;
+const siteName = SITE_NAME;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: siteName,
   title: {
     default: "The Archivist — Premium Figurine Collection",
     template: "%s | The Archivist",
   },
-  description:
-    "Discover curated premium figurines from Marvel, DC, Star Wars, Anime, Gaming, and more. Official licensed collectibles with worldwide shipping.",
-  keywords: ["premium figurines", "collectibles", "marvel statues", "dc statues", "anime figures", "star wars collectibles", "limited edition figurines"],
-  authors: [{ name: "The Archivist" }],
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  authors: [{ name: "The Archivist", url: siteUrl }],
   creator: "The Archivist",
+  publisher: "The Archivist",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
     siteName,
     title: "The Archivist — Premium Figurine Collection",
-    description:
-      "Discover curated premium figurines from Marvel, DC, Star Wars, Anime, Gaming, and more. Official licensed collectibles with worldwide shipping.",
+    description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
+        url: "/og-image.png",
+        width: 444,
+        height: 442,
         alt: "The Archivist — Premium Figurine Vault",
       },
     ],
@@ -56,9 +57,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "The Archivist — Premium Figurine Collection",
-    description:
-      "Discover curated premium figurines from Marvel, DC, Star Wars, Anime, Gaming, and more.",
-    images: ["/og-image.jpg"],
+    description: SITE_DESCRIPTION,
+    images: ["/og-image.png"],
     creator: "@thearchivist",
   },
   robots: {
@@ -69,13 +69,15 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
   alternates: {
     canonical: siteUrl,
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [{ url: "/favicon.png", type: "image/png", sizes: "any" }],
+    shortcut: "/favicon.png",
     apple: "/apple-touch-icon.png",
   },
   manifest: "/manifest.json",
