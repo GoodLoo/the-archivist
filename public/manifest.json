@@ -9,13 +9,13 @@
   "icons": [
     {
       "src": "/favicon.png",
-      "sizes": "444x442",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "/apple-touch-icon.png",
-      "sizes": "444x442",
+      "sizes": "180x180",
       "type": "image/png",
       "purpose": "maskable"
     }

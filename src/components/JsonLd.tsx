@@ -10,7 +10,9 @@ export default function JsonLd() {
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/og-image.png`,
+      url: `${SITE_URL}/favicon.png`,
+      width: 512,
+      height: 512,
     },
     description: SITE_DESCRIPTION,
     foundingDate: "2024",

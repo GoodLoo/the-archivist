@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.png",
-        width: 444,
-        height: 442,
+        width: 1200,
+        height: 630,
         alt: "The Archivist — Premium Figurine Vault",
       },
     ],
@@ -76,9 +76,12 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png", sizes: "any" }],
-    shortcut: "/favicon.png",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   manifest: "/manifest.json",
   category: "ecommerce",
