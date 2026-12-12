@@ -1,4 +1,4 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://the-archivist.shop";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.the-archivist.shop";
 export const SITE_NAME = "The Archivist";
 export const SITE_DESCRIPTION =
   "The Archivist — premium figurine collection featuring officially licensed collectibles from Marvel, DC, Star Wars, Anime, Gaming, and more. Shop limited-edition statues and figures with worldwide shipping.";
